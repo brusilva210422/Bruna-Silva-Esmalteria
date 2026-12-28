@@ -1,0 +1,31 @@
+BRUNA SILVA ESMALTERIA — AGENDA PWA
+
+Esta versão está preparada como Progressive Web App (PWA), com manifesto, ícones de instalação e cache para uso offline após o primeiro carregamento.
+
+FUNCIONALIDADES
+- Cadastro de clientes com nome, WhatsApp e observações.
+- Agendamentos com data, serviço, valor e horários manuais.
+- Edição e exclusão de agendamentos.
+- Aviso de conflito de horários.
+- Atalho para abrir conversa no WhatsApp.
+- Resumo diário de atendimentos e valores previstos.
+- Backup manual: exportar e restaurar arquivo JSON.
+- Armazenamento local no aparelho/navegador.
+
+COMO PUBLICAR GRATUITAMENTE
+1. Extraia todos os arquivos mantendo a pasta icons.
+2. Crie um repositório no GitHub e envie TODOS os arquivos e a pasta icons para a raiz do repositório.
+3. No GitHub, abra Settings > Pages.
+4. Em Build and deployment, selecione Deploy from a branch, escolha main e /(root), depois Save.
+5. Aguarde o endereço HTTPS informado pelo GitHub Pages.
+6. Abra esse endereço no Chrome do Android. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+
+IMPORTANTE SOBRE PRIVACIDADE E DADOS
+- Os arquivos publicados contêm o aplicativo, não os cadastros das clientes.
+- Os dados são guardados no armazenamento local do navegador deste aparelho. Não são enviados para o GitHub nem sincronizados com outros aparelhos.
+- Se limpar os dados do navegador, trocar de aparelho ou desinstalar/limpar o armazenamento, os cadastros podem ser perdidos. Faça backups periódicos na aba Backup.
+- Guarde o arquivo de backup em local seguro: ele contém nomes, telefones, observações e agendamentos.
+- O modo offline passa a funcionar depois que o app for aberto uma primeira vez com internet e o cache for instalado.
+
+OBSERVAÇÃO
+O GitHub Pages publica os arquivos do site na internet. Não coloque informações reais de clientes nos arquivos do projeto. Os dados inseridos dentro do aplicativo permanecem localmente no aparelho.

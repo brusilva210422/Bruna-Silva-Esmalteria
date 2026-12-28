@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211f1b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bruna Agenda">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Agenda profissional da Bruna Silva Esmalteria">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bruna Silva | Agenda</title>
+<style>
+:root{--ink:#211f1b;--gold:#b99a58;--cream:#f7f5f0;--muted:#77736b;--line:#e8e3d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:white;padding:22px 18px 18px;border-bottom:3px solid var(--gold)}
+.brand{font-size:12px;letter-spacing:2.5px;color:#d8c18d;font-weight:700}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:25px;margin:5px 0 0;font-weight:650}.datehead{font-size:13px;color:#d8d1c4;margin-top:5px}
+main{max-width:760px;margin:auto;padding:16px 14px 92px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 16px}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 6px;font-weight:650;color:var(--muted)}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #211f1b08}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:13px}.big{font-size:26px;font-weight:700}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--ink);color:white;font-weight:650;cursor:pointer}.btn.gold{background:var(--gold);color:#211f1b}.btn.light{background:#f1eee7;color:var(--ink)}.btn.small{padding:8px 10px;font-size:13px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:13px;font-weight:650;color:#5d594f}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:white;font:inherit;color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.appt{border-left:4px solid var(--gold);padding:12px;background:#fff;border-radius:11px;margin-top:9px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.appt.cancelled{opacity:.55;border-left-color:#aaa}.time{font-weight:750;font-size:16px}.name{font-weight:700;margin-top:3px}.pill{font-size:11px;background:#f1eee7;border-radius:30px;padding:4px 8px;color:#655b46}.empty{text-align:center;padding:25px 10px;color:var(--muted)}.sectiontitle{font-size:18px;margin:4px 0 12px}.hidden{display:none!important}.client{padding:12px 0;border-bottom:1px solid var(--line)}.client:last-child{border:0}.fab{position:fixed;bottom:20px;right:18px;border-radius:50px;padding:15px 19px;box-shadow:0 5px 18px #0003;z-index:3}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}.danger{color:#a33}.modalback{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-end;justify-content:center;z-index:5;padding:12px}.modal{background:var(--cream);width:min(100%,600px);max-height:92vh;overflow:auto;border-radius:20px;padding:17px}.modalhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#e9e5dc;border-radius:50%;width:34px;height:34px;font-size:19px}
+@media(min-width:600px){.modalback{align-items:center}.fab{right:max(22px,calc((100vw - 760px)/2))}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><div class="brand">BRUNA SILVA</div><h1>Minha agenda</h1><div class="datehead" id="todayLabel"></div></div><div style="font-size:30px;color:#d8c18d">✧</div></div></header>
+<main>
+ <div class="tabs">
+  <button class="tab active" data-tab="agenda">Agenda</button>
+  <button class="tab" data-tab="clientes">Clientes</button>
+  <button class="tab" data-tab="resumo">Resumo</button>
+  <button class="tab" data-tab="backup">Backup</button>
+ </div>
+ <section id="agendaView">
+  <div class="card">
+   <div class="row"><div><div class="muted">Atendimentos do dia</div><div class="big" id="dayCount">0</div></div><input id="agendaDate" type="date" aria-label="Data da agenda" style="border:1px solid var(--line);border-radius:9px;padding:9px;background:white"></div>
+  </div>
+  <div class="row" style="margin:4px 2px 8px"><h2 class="sectiontitle">Horários</h2><span class="muted">Início e fim manuais</span></div>
+  <div id="appointments"></div>
+ </section>
+ <section id="clientesView" class="hidden">
+  <div class="row"><h2 class="sectiontitle">Clientes cadastradas</h2><button class="btn small gold" id="addClientBtn">+ Cliente</button></div>
+  <div class="card"><input id="clientSearch" placeholder="Buscar por nome ou WhatsApp" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit"></div>
+  <div class="card" id="clientsList"></div>
+ </section>
+ <section id="resumoView" class="hidden">
+  <h2 class="sectiontitle">Resumo do dia</h2>
+  <div class="card"><div class="muted">Atendimentos agendados</div><div class="big" id="sumCount">0</div></div>
+  <div class="card"><div class="muted">Valor previsto</div><div class="big" id="sumMoney">R$ 0,00</div><div class="notice">Soma dos valores dos agendamentos da data selecionada.</div></div>
+ </section>
+ <section id="backupView" class="hidden">
+  <h2 class="sectiontitle">Backup dos seus dados</h2>
+  <div class="card">
+   <div class="row"><div><b>Salvar uma cópia</b><div class="muted">Exporte clientes e agendamentos para um arquivo.</div></div><span style="font-size:25px;color:var(--gold)">↓</span></div>
+   <button class="btn gold" id="exportBackup" style="width:100%;margin-top:13px">Baixar backup</button>
+  </div>
+  <div class="card">
+   <div class="row"><div><b>Restaurar uma cópia</b><div class="muted">Importe um backup criado neste aplicativo.</div></div><span style="font-size:25px;color:var(--gold)">↑</span></div>
+   <input id="importFile" type="file" accept=".json,application/json" style="width:100%;margin-top:13px">
+   <button class="btn light" id="importBackup" style="width:100%;margin-top:9px">Restaurar backup selecionado</button>
+   <p class="notice">A restauração substitui os dados atuais pelos dados do arquivo. Faça um backup antes de restaurar.</p>
+  </div>
+  <div class="card">
+   <b>Cuidados importantes</b>
+   <ul class="muted" style="line-height:1.6;padding-left:20px">
+    <li>Guarde o arquivo em um local seguro, como Arquivos ou iCloud Drive.</li>
+    <li>Faça um novo backup sempre que atualizar sua agenda.</li>
+    <li>O backup contém nomes, telefones, observações e agendamentos. Não compartilhe o arquivo.</li>
+    <li>A restauração pode ser usada em outro aparelho com esta versão do aplicativo.</li>
+   </ul>
+  </div>
+ </section>
+ <p class="notice">Seus cadastros ficam armazenados somente neste aparelho, neste navegador. Não há sincronização ou cópia automática na nuvem. Faça backups periódicos exportando seus dados quando essa função estiver disponível.</p>
+</main>
+<button class="btn gold fab" id="newAppt">＋ Agendar</button>
+<div class="modalback hidden" id="modalBack"><div class="modal"><div class="modalhead"><h2 id="modalTitle" style="margin:0;font-size:20px">Novo agendamento</h2><button class="close" id="closeModal">×</button></div>
+<form id="apptForm">
+ <input type="hidden" id="editId">
+ <div class="field"><label for="apptClient">Cliente</label><select id="apptClient" required></select></div>
+ <div class="field"><label for="service">Serviço</label><input id="service" placeholder="Ex.: Pé e mão" required></div>
+ <div class="field"><label for="apptDate">Data</label><input id="apptDate" type="date" required></div>
+ <div class="two"><div class="field"><label for="startTime">Início</label><input id="startTime" type="time" required></div><div class="field"><label for="endTime">Término</label><input id="endTime" type="time" required></div></div>
+ <div class="field"><label for="price">Valor (R$)</label><input id="price" type="number" min="0" step="0.01" placeholder="0,00"></div>
+ <div class="field"><label for="notes">Observações</label><textarea id="notes" rows="2" placeholder="Opcional"></textarea></div>
+ <div class="field"><label><input id="confirmed" type="checkbox" style="width:auto"> Agendamento confirmado</label></div>
+ <button class="btn gold" style="width:100%;margin-top:8px">Salvar agendamento</button>
+ <button type="button" class="btn light hidden" id="deleteAppt" style="width:100%;margin-top:8px">Excluir agendamento</button>
+</form></div></div>
+<div class="modalback hidden" id="clientBack"><div class="modal"><div class="modalhead"><h2 style="margin:0;font-size:20px">Nova cliente</h2><button class="close" id="closeClient">×</button></div>
+<form id="clientForm"><div class="field"><label for="clientName">Nome</label><input id="clientName" required></div><div class="field"><label for="clientPhone">WhatsApp com DDD</label><input id="clientPhone" type="tel" inputmode="tel" placeholder="11999999999" required></div><div class="field"><label for="clientNotes">Observações</label><textarea id="clientNotes" rows="2"></textarea></div><button class="btn gold" style="width:100%">Salvar cliente</button></form></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let clients=JSON.parse(localStorage.getItem('bs_clients')||'[]');
+let appointments=JSON.parse(localStorage.getItem('bs_appointments')||'[]');
+const save=()=>{localStorage.setItem('bs_clients',JSON.stringify(clients));localStorage.setItem('bs_appointments',JSON.stringify(appointments));render()};
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('agendaDate').value=today();
+function render(){
+ const date=$('agendaDate').value||today(), day=appointments.filter(a=>a.date===date&&!a.cancelled).sort((a,b)=>a.start.localeCompare(b.start));
+ $('dayCount').textContent=day.length;$('sumCount').textContent=day.length;$('sumMoney').textContent=money(day.reduce((s,a)=>s+Number(a.price||0),0));
+ $('appointments').innerHTML=day.length?day.map(a=>{const c=clients.find(x=>x.id===a.clientId);return `<div class="appt"><div class="row"><span class="time">${esc(a.start)} – ${esc(a.end)}</span><span class="pill">${a.confirmed?'Confirmado':'Pendente'}</span></div><div class="name">${esc(c?.name||'Cliente removida')}</div><div class="muted">${esc(a.service)} · ${money(a.price)}</div>${a.notes?`<div class="muted" style="margin-top:5px">${esc(a.notes)}</div>`:''}<div class="row" style="margin-top:10px"><button class="btn light small" onclick="editAppt('${a.id}')">Editar</button>${c?.phone?`<a class="btn light small" href="https://wa.me/55${c.phone.replace(/\\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></div>`}).join(''):'<div class="card empty">Nenhum atendimento nesta data.<br>Toque em “Agendar” para começar.</div>';
+ const q=($('clientSearch').value||'').toLowerCase();
+ $('clientsList').innerHTML=clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<div class="client"><div class="row"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone)}</div>${c.notes?`<div class="muted">${esc(c.notes)}</div>`:''}</div><a class="btn light small" href="https://wa.me/55${c.phone.replace(/\\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join('')||'<div class="empty">Nenhuma cliente cadastrada.</div>';
+ $('apptClient').innerHTML='<option value="">Selecione uma cliente</option>'+clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('');
+}
+function openAppt(){if(!clients.length){alert('Cadastre uma cliente antes de agendar.');openClient();return}$('apptForm').reset();$('editId').value='';$('modalTitle').textContent='Novo agendamento';$('deleteAppt').classList.add('hidden');$('apptDate').value=$('agendaDate').value||today();$('modalBack').classList.remove('hidden')}
+function editAppt(id){const a=appointments.find(x=>x.id===id);if(!a)return;$('apptForm').reset();$('editId').value=id;$('modalTitle').textContent='Editar agendamento';$('apptClient').value=a.clientId;$('service').value=a.service;$('apptDate').value=a.date;$('startTime').value=a.start;$('endTime').value=a.end;$('price').value=a.price||'';$('notes').value=a.notes||'';$('confirmed').checked=!!a.confirmed;$('deleteAppt').classList.remove('hidden');$('modalBack').classList.remove('hidden')}
+function openClient(){$('clientForm').reset();$('clientBack').classList.remove('hidden')}
+$('newAppt').onclick=openAppt;$('addClientBtn').onclick=openClient;$('closeModal').onclick=()=>$('modalBack').classList.add('hidden');$('closeClient').onclick=()=>$('clientBack').classList.add('hidden');
+$('apptForm').onsubmit=e=>{e.preventDefault();const start=$('startTime').value,end=$('endTime').value;if(end<=start){alert('O horário de término precisa ser depois do início.');return}const id=$('editId').value||String(Date.now());const item={id,clientId:$('apptClient').value,service:$('service').value.trim(),date:$('apptDate').value,start,end,price:$('price').value,notes:$('notes').value.trim(),confirmed:$('confirmed').checked};const conflict=appointments.find(a=>a.id!==id&&a.date===item.date&&!a.cancelled&&item.start<a.end&&item.end>a.start);if(conflict&&!confirm('Este horário se sobrepõe a outro atendimento. Deseja salvar mesmo assim?'))return;const i=appointments.findIndex(a=>a.id===id);if(i>=0)appointments[i]=item;else appointments.push(item);$('agendaDate').value=item.date;$('modalBack').classList.add('hidden');save()};
+$('deleteAppt').onclick=()=>{const id=$('editId').value;if(confirm('Excluir este agendamento?')){appointments=appointments.filter(a=>a.id!==id);$('modalBack').classList.add('hidden');save()}};
+$('clientForm').onsubmit=e=>{e.preventDefault();const phone=$('clientPhone').value.replace(/\D/g,'');if(phone.length<10||phone.length>13){alert('Confira o número com DDD.');return}if(clients.some(c=>c.phone===phone)){alert('Já existe uma cliente com esse número.');return}clients.push({id:String(Date.now()),name:$('clientName').value.trim(),phone,notes:$('clientNotes').value.trim()});$('clientBack').classList.add('hidden');save()};
+$('agendaDate').onchange=render;$('clientSearch').oninput=render;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['agenda','clientes','resumo','backup'].forEach(t=>$(t+'View').classList.toggle('hidden',t!==b.dataset.tab));$('newAppt').classList.toggle('hidden',b.dataset.tab!=='agenda');});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Não foi possível ativar o modo offline:',err)));
+
+</script>
+</body></html>
